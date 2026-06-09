@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ user.username }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Account Type:</strong> {{ user_type|title }}</p>
+                <div class="d-grid gap-2">
+                    {% if user_type == 'freelancer' %}
+                        {% if profile %}
+                            <a href="{% url 'profiles:edit_profile' %}" class="btn btn-outline-primary">Edit Profile</a>
+                            <a href="{% url 'profiles:profile_detail' profile.id %}" class="btn btn-outline-secondary">View Public Profile</a>
+                            <a href="{% url 'users:wallet' %}" class="btn btn-outline-success">Wallet</a>
+                        {% else %}
+                            <a href="{% url 'profiles:create_profile' %}" class="btn btn-primary">Create Profile</a>
+                            <a href="{% url 'users:wallet' %}" class="btn btn-outline-success">Wallet</a>
+                        {% endif %}
+                    {% endif %}
+                    <a href="{% url 'messaging:inbox' %}" class="btn btn-outline-secondary">Messages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        {% if user_type == 'freelancer' %}
+            <div class="card">
+                <div class="card-header">
+                    <h4>Freelancer Dashboard</h4>
+                </div>
+                <div class="card-body">
+                    {% if profile %}
+                        <div class="alert alert-success">
+                            <h5>Your profile is live!</h5>
+                            <p>Employers can now find and contact you based on your skills and experience.</p>
+                        </div>
+                        
+                        <h5>Profile Summary</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <img src="{{ profile.profile_picture.url }}" class="img-fluid rounded" alt="{{ user.username }}">
+                            </div>
+                            <div class="col-md-9">
+                                <h4>{{ profile.title }}</h4>
+                                <p><strong>Experience:</strong> {{ profile.experience_level|title }}</p>
+                                <p><strong>Hourly Rate:</strong> ${{ profile.hourly_rate }}</p>
+                                <p><strong>Available for Work:</strong> {% if profile.available_for_work %}Yes{% else %}No{% endif %}</p>
+                                <div>
+                                    <strong>Skills:</strong>
+                                    {% for skill in profile.skills.all %}
+                                        <span class="badge bg-primary skill-badge">{{ skill.name }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5>Portfolio Items</h5>
+                        {% if profile.portfolio_items.all %}
+                            <div class="row">
+                                {% for item in profile.portfolio_items.all %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100">
+                                            {% if item.image %}
+                                                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+                                            {% endif %}
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ item.title }}</h5>
+                                                <p class="card-text">{{ item.description|truncatechars:100 }}</p>
+                                                {% if item.url %}
+                                                    <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-outline-primary">View Project</a>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <p>You haven't added any portfolio items yet. <a href="{% url 'profiles:edit_profile' %}">Add some now</a> to showcase your work!</p>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <h5>Your profile is not set up yet!</h5>
+                            <p>Create your profile to showcase your skills and start getting hired.</p>
+                            <a href="{% url 'profiles:create_profile' %}" class="btn btn-primary">Create Profile</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-header">
+                    <h4>Employer Dashboard</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h5>Welcome to your employer dashboard!</h5>
+                        <p>As an employer, you can browse freelancer profiles and contact them for your projects.</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-search fa-3x mb-3 text-primary"></i>
+                                    <h5>Find Freelancers</h5>
+                                    <p>Browse profiles of skilled professionals based on your requirements.</p>
+                                    <a href="{% url 'profiles:profile_list' %}" class="btn btn-primary">Browse Freelancers</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-envelope fa-3x mb-3 text-primary"></i>
+                                    <h5>Messages</h5>
+                                    <p>Check your messages and communicate with freelancers.</p>
+                                    <a href="{% url 'messaging:inbox' %}" class="btn btn-primary">Go to Inbox</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

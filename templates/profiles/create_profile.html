@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Profile - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Create Your Freelancer Profile</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_title" class="form-label">Professional Title</label>
+                        {{ form.title.errors }}
+                        <input type="text" name="title" maxlength="200" class="form-control" required id="id_title" placeholder="e.g. Full Stack Developer, Graphic Designer, etc.">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_bio" class="form-label">Bio</label>
+                        {{ form.bio.errors }}
+                        <textarea name="bio" rows="4" class="form-control" required id="id_bio" placeholder="Tell potential clients about yourself, your experience, and what you can offer..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Skills</label>
+                        {{ form.skills.errors }}
+                        <div class="row">
+                            {% for skill in skills %}
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="skills" value="{{ skill.id }}" id="skill-{{ skill.id }}">
+                                        <label class="form-check-label" for="skill-{{ skill.id }}">
+                                            {{ skill.name }}
+                                        </label>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_experience_level" class="form-label">Experience Level</label>
+                        {{ form.experience_level.errors }}
+                        <select name="experience_level" class="form-select" required id="id_experience_level">
+                            <option value="" selected>---------</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_hourly_rate" class="form-label">Hourly Rate ($)</label>
+                        {{ form.hourly_rate.errors }}
+                        <input type="number" name="hourly_rate" step="0.01" class="form-control" required id="id_hourly_rate">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_profile_picture" class="form-label">Profile Picture</label>
+                        {{ form.profile_picture.errors }}
+                        <input type="file" name="profile_picture" class="form-control" id="id_profile_picture">
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="available_for_work" class="form-check-input" id="id_available_for_work" checked>
+                        <label class="form-check-label" for="id_available_for_work">Available for Work</label>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Create Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

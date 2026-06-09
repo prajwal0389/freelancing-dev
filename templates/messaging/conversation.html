@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Conversation with {{ other_user.username }} - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Conversation List -->
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Conversations</h5>
+                <a href="{% url 'messaging:inbox' %}" class="btn btn-sm btn-light">All Messages</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for message in conversation_messages %}
+                    {% if forloop.first %}
+                        <div class="list-group-item active">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ other_user.username }}</h6>
+                                <small>{{ message.created_at|date:"M d, Y" }}</small>
+                            </div>
+                            <p class="mb-1 text-truncate">{{ message.content|truncatechars:30 }}</p>
+                        </div>
+                    {% endif %}
+                {% empty %}
+                    <div class="list-group-item">
+                        <p class="mb-0 text-muted">No messages yet.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Conversation -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Conversation with {{ other_user.username }}</h5>
+            </div>
+            <div class="card-body">
+                <!-- Messages -->
+                <div class="message-container mb-4">
+                    {% for message in conversation_messages %}
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    {% if not message.is_read and message.recipient == request.user %}
+                                        <span class="badge bg-primary me-1">New</span>
+                                    {% endif %}
+                                </div>
+                                <small class="text-muted">{{ message.created_at|date:"M d, Y H:i" }}</small>
+                            </div>
+
+                            <div class="message-bubble {% if message.sender == request.user %}message-sent{% else %}message-received{% endif %}">
+                                <div class="mb-1">
+                                    <small class="text-muted">
+                                        {% if message.sender == request.user %}
+                                            You
+                                        {% else %}
+                                            {{ message.sender.username }}
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                <p class="mb-0">{{ message.content }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-center py-4">
+                            <p class="text-muted">No messages yet. Start the conversation!</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Reply Form -->
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_content" class="form-label">Message</label>
+                        {{ form.content.errors }}
+                        {{ form.content }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

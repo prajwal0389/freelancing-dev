@@ -1,0 +1,11 @@
+# Core dependencies
+Django==5.2  # Web framework
+Pillow==11.2.1  # Image processing library
+
+# Utilities
+lorem==0.1.1  # For generating test data
+
+# Django dependencies
+asgiref==3.8.1  # ASGI utilities
+sqlparse==0.5.3  # SQL parsing
+typing_extensions==4.13.2  # Type hints extensions

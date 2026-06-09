@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Edit Your Profile</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="id_title" class="form-label">Professional Title</label>
+                                {{ form.title.errors }}
+                                <input type="text" name="title" value="{{ form.title.value }}" maxlength="200" class="form-control" required id="id_title">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_bio" class="form-label">Bio</label>
+                                {{ form.bio.errors }}
+                                <textarea name="bio" rows="4" class="form-control" required id="id_bio">{{ form.bio.value }}</textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="mb-3 text-center">
+                                <label class="form-label">Current Profile Picture</label>
+                                <img src="{{ form.instance.profile_picture.url }}" class="img-fluid rounded mb-2" style="max-height: 200px;" alt="Profile Picture">
+                                <input type="file" name="profile_picture" class="form-control" id="id_profile_picture">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Skills</label>
+                        {{ form.skills.errors }}
+                        <div class="row">
+                            {% for skill in skills %}
+                                <div class="col-md-3 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="skills" value="{{ skill.id }}" id="skill-{{ skill.id }}"
+                                            {% if skill in form.instance.skills.all %}checked{% endif %}>
+                                        <label class="form-check-label" for="skill-{{ skill.id }}">
+                                            {{ skill.name }}
+                                        </label>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="id_experience_level" class="form-label">Experience Level</label>
+                                {{ form.experience_level.errors }}
+                                <select name="experience_level" class="form-select" required id="id_experience_level">
+                                    <option value="beginner" {% if form.instance.experience_level == 'beginner' %}selected{% endif %}>Beginner</option>
+                                    <option value="intermediate" {% if form.instance.experience_level == 'intermediate' %}selected{% endif %}>Intermediate</option>
+                                    <option value="expert" {% if form.instance.experience_level == 'expert' %}selected{% endif %}>Expert</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="id_hourly_rate" class="form-label">Hourly Rate ($)</label>
+                                {{ form.hourly_rate.errors }}
+                                <input type="number" name="hourly_rate" value="{{ form.hourly_rate.value }}" step="0.01" class="form-control" required id="id_hourly_rate">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="mb-3 form-check mt-4">
+                                <input type="checkbox" name="available_for_work" class="form-check-input" id="id_available_for_work" {% if form.instance.available_for_work %}checked{% endif %}>
+                                <label class="form-check-label" for="id_available_for_work">Available for Work</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Portfolio Section -->
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Portfolio</h3>
+            </div>
+            <div class="card-body">
+                <!-- Current Portfolio Items -->
+                {% if portfolio_items %}
+                    <h5 class="mb-3">Your Portfolio Items</h5>
+                    <div class="row">
+                        {% for item in portfolio_items %}
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100">
+                                    {% if item.image %}
+                                        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ item.title }}</h5>
+                                        <p class="card-text">{{ item.description|truncatechars:100 }}</p>
+                                        {% if item.url %}
+                                            <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-outline-primary">View Project</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <!-- Add New Portfolio Item -->
+                <h5 class="mt-4 mb-3">Add New Portfolio Item</h5>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="add_portfolio" value="1">
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="id_portfolio_title" class="form-label">Title</label>
+                                {{ portfolio_form.title.errors }}
+                                <input type="text" name="title" maxlength="200" class="form-control" required id="id_portfolio_title">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_portfolio_description" class="form-label">Description</label>
+                                {{ portfolio_form.description.errors }}
+                                <textarea name="description" rows="3" class="form-control" required id="id_portfolio_description"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="id_portfolio_image" class="form-label">Image</label>
+                                {{ portfolio_form.image.errors }}
+                                <input type="file" name="image" class="form-control" id="id_portfolio_image">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_portfolio_url" class="form-label">Project URL (Optional)</label>
+                                {{ portfolio_form.url.errors }}
+                                <input type="url" name="url" class="form-control" id="id_portfolio_url">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Add Portfolio Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

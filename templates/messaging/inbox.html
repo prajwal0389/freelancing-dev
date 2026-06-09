@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Conversation List -->
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Conversations</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for partner in conversation_partners %}
+                    <a href="{% url 'messaging:conversation' partner.id %}" class="list-group-item list-group-item-action {% if partner in partners_with_unread %}list-group-item-primary{% endif %}">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ partner.username }}</h6>
+                            {% for message in user_messages %}
+                                {% if message.sender == partner or message.recipient == partner %}
+                                    {% if forloop.first %}
+                                        <small>{{ message.created_at|date:"M d, Y" }}</small>
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% for message in user_messages %}
+                            {% if message.sender == partner or message.recipient == partner %}
+                                {% if forloop.first %}
+                                    <p class="mb-1 text-truncate">
+                                        {% if message.sender == partner and message.recipient == request.user and not message.is_read %}
+                                            <span class="badge bg-primary me-1">New</span>
+                                        {% endif %}
+                                        {{ message.content|truncatechars:30 }}
+                                    </p>
+                                    <small class="text-muted">
+                                        {% if message.sender == partner %}
+                                            <i class="fas fa-reply text-muted me-1"></i>
+                                        {% else %}
+                                            <i class="fas fa-share text-muted me-1"></i>
+                                        {% endif %}
+                                        {{ message.content|truncatechars:50 }}
+                                    </small>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    </a>
+                {% empty %}
+                    <div class="list-group-item">
+                        <p class="mb-0 text-muted">No conversations yet.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Preview -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Messages</h5>
+            </div>
+            <div class="card-body text-center py-5">
+                <i class="fas fa-envelope fa-4x text-muted mb-3"></i>
+                <h4>Select a conversation</h4>
+                <p class="text-muted">Choose a conversation from the list to view messages.</p>
+
+                {% if not conversation_partners %}
+                    <div class="alert alert-info mt-4">
+                        <p class="mb-0">You don't have any messages yet. Browse freelancer profiles and start a conversation!</p>
+                        <a href="{% url 'profiles:profile_list' %}" class="btn btn-primary mt-3">Browse Freelancers</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

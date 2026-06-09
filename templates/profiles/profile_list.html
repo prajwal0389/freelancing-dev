@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Freelancers - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Search and Filter Sidebar -->
+    <div class="col-md-3">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Search & Filter</h5>
+            </div>
+            <div class="card-body">
+                <form action="{% url 'profiles:search_profiles' %}" method="get">
+                    <div class="mb-3">
+                        <label for="search" class="form-label">Search</label>
+                        <input type="text" class="form-control" id="search" name="q" placeholder="Keywords...">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Skills</label>
+                        <div class="overflow-auto" style="max-height: 200px;">
+                            {% for skill in skills %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="skills" value="{{ skill.id }}" id="skill-{{ skill.id }}">
+                                <label class="form-check-label" for="skill-{{ skill.id }}">
+                                    {{ skill.name }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Hourly Rate</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" class="form-control" name="min_rate" placeholder="Min $">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" class="form-control" name="max_rate" placeholder="Max $">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Experience Level</label>
+                        <select class="form-select" name="experience">
+                            <option value="">Any Level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profiles List -->
+    <div class="col-md-9">
+        <h2 class="mb-4">Browse Freelancers</h2>
+        
+        {% if profiles %}
+            <div class="row">
+                {% for profile in profiles %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card profile-card h-100">
+                            <img src="{{ profile.profile_picture.url }}" class="card-img-top" alt="{{ profile.user.username }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ profile.title }}</h5>
+                                <p class="card-text text-muted">{{ profile.user.username }}</p>
+                                <p class="card-text"><strong>${{ profile.hourly_rate }}/hr</strong></p>
+                                <p class="card-text">{{ profile.bio|truncatechars:100 }}</p>
+                                <div class="mb-3">
+                                    {% for skill in profile.skills.all|slice:":3" %}
+                                        <span class="badge bg-primary skill-badge">{{ skill.name }}</span>
+                                    {% endfor %}
+                                    {% if profile.skills.count > 3 %}
+                                        <span class="badge bg-secondary">+{{ profile.skills.count|add:"-3" }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="d-grid">
+                                    <a href="{% url 'profiles:profile_detail' profile.id %}" class="btn btn-outline-primary">View Profile</a>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted">
+                                <small>Experience: {{ profile.experience_level|title }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>No freelancers found. Try adjusting your search criteria.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Freelance Platform{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Find the perfect freelancer for your project</h1>
+        <p class="lead mb-4">Connect with skilled professionals for any job, big or small. Browse profiles, read reviews, and hire with confidence.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start mb-4">
+            <a href="{% url 'profiles:profile_list' %}" class="btn btn-primary btn-lg px-4 me-md-2">Find Freelancers</a>
+            <a href="{% url 'users:register' %}" class="btn btn-outline-secondary btn-lg px-4">Join Now</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1471&q=80" class="img-fluid rounded shadow" alt="Freelancers working">
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center">
+    <div class="col-12">
+        <h2 class="mb-5">How It Works</h2>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="p-4 bg-light rounded">
+            <i class="fas fa-user-plus fa-3x mb-3 text-primary"></i>
+            <h3>Create Your Profile</h3>
+            <p>Sign up and create a detailed profile showcasing your skills, experience, and portfolio.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="p-4 bg-light rounded">
+            <i class="fas fa-search fa-3x mb-3 text-primary"></i>
+            <h3>Find Talent</h3>
+            <p>Browse through profiles of skilled freelancers and find the perfect match for your project.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="p-4 bg-light rounded">
+            <i class="fas fa-comments fa-3x mb-3 text-primary"></i>
+            <h3>Connect & Collaborate</h3>
+            <p>Message freelancers directly, discuss project details, and start working together.</p>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h2>Popular Skills</h2>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-code fa-3x mb-3 text-primary"></i>
+                <h4>Web Development</h4>
+                <p>HTML, CSS, JavaScript, React, Angular, Vue</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-paint-brush fa-3x mb-3 text-primary"></i>
+                <h4>Design</h4>
+                <p>UI/UX, Graphic Design, Logo Design, Illustration</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-bullhorn fa-3x mb-3 text-primary"></i>
+                <h4>Marketing</h4>
+                <p>SEO, Social Media, Content Writing, Email Marketing</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-mobile-alt fa-3x mb-3 text-primary"></i>
+                <h4>Mobile Development</h4>
+                <p>iOS, Android, React Native, Flutter</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

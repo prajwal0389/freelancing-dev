@@ -1,0 +1,61 @@
++---------------+       +---------------+       +---------------+
+|     User      |       |   UserType    |       |    Profile    |
++---------------+       +---------------+       +---------------+
+| id (PK)       |<----->| id (PK)       |       | id (PK)       |
+| username      |       | user_id (FK)  |       | user_id (FK)  |
+| password      |       | user_type     |       | title         |
+| email         |       | created_at    |       | bio           |
+| first_name    |       | updated_at    |       | experience_lvl|
+| last_name     |       +---------------+       | hourly_rate   |
+| date_joined   |                               | profile_pic   |
+| last_login    |                               | available     |
+| is_active     |                               | created_at    |
+| is_staff      |                               | updated_at    |
+| is_superuser  |                               +-------+-------+
++-------+-------+                                       |
+        |                                               |
+        |                                               |
+        |                                       +-------v-------+
+        |                                       |   Portfolio   |
+        |                                       +---------------+
+        |                                       | id (PK)       |
+        |                                       | profile_id(FK)|
+        |                                       | title         |
+        |                                       | description   |
+        |                                       | image         |
+        |                                       | url           |
+        |                                       | created_at    |
+        |                                       +---------------+
+        |
+        |                               +---------------+
+        |                               | Profile_Skills|
+        |                               +---------------+
+        |                               | id (PK)       |
+        |                               | profile_id(FK)|<----+
+        |                               | skill_id (FK) |<-+  |
+        |                               +---------------+  |  |
+        |                                                  |  |
+        |                               +---------------+  |  |
+        |                               |     Skill     |  |  |
+        |                               +---------------+  |  |
+        |                               | id (PK)       |--+  |
+        |                               | name          |     |
+        |                               +---------------+     |
+        |                                                     |
+        |                                                     |
+        |                                               +-----+-------+
+        |                                               |   Profile   |
+        |                                               +-------------+
+        |
+        |
++-------v-------+       +---------------+
+|    Message    |       |    Message    |
++---------------+       +---------------+
+| id (PK)       |       | id (PK)       |
+| sender_id (FK)|-------| recipient_id  |
+| recipient_id  |       | subject       |
+| subject       |       | content       |
+| content       |       | is_read       |
+| is_read       |       | created_at    |
+| created_at    |       +---------------+
++---------------+
